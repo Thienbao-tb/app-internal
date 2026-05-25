@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>API_KEY</key>
+	<string>AIzaSyDY1wu2De8Nwt-iEBXvJwZ5m1Z3Q1Vpeoo</string>
+	<key>GCM_SENDER_ID</key>
+	<string>164782059770</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.App-Kim-Do</string>
+	<key>PROJECT_ID</key>
+	<string>kimdocustomerapp</string>
+	<key>STORAGE_BUCKET</key>
+	<string>kimdocustomerapp.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:164782059770:ios:c704ac79f2c16e90631943</string>
+</dict>
+</plist>

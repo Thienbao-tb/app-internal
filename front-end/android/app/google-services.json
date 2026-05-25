@@ -1,0 +1,67 @@
+{
+  "project_info": {
+    "project_number": "164782059770",
+    "project_id": "kimdocustomerapp",
+    "storage_bucket": "kimdocustomerapp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:164782059770:android:81c08b39d867ec49631943",
+        "android_client_info": {
+          "package_name": "com.app_kim_do"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDZtV8_REeyFF9rYOobsGAraF19tz9sjnw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:164782059770:android:0e902d0d5f61d20b631943",
+        "android_client_info": {
+          "package_name": "com.kimdoapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDZtV8_REeyFF9rYOobsGAraF19tz9sjnw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:164782059770:android:c5a27e0c36385169631943",
+        "android_client_info": {
+          "package_name": "com.kimdocustomerapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDZtV8_REeyFF9rYOobsGAraF19tz9sjnw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,71 @@
+name: Build Android Release AAB
+
+on:
+  push:
+    branches: ["build"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # --- CHECKOUT ---
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # --- NODE ---
+      - name: Install Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Yarn
+        run: npm install -g yarn
+
+      - name: Install dependencies
+        run: |
+          cd front-end
+          yarn install --ignore-engines
+
+      # --- JAVA / ANDROID SDK ---
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      # --- KEYSTORE ---
+      - name: Decode keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > front-end/android/app/my-release-key.keystore
+
+      - name: Setup signing configs
+        env:
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          echo "MYAPP_UPLOAD_STORE_FILE=my-release-key.keystore" >> front-end/android/gradle.properties
+          echo "MYAPP_UPLOAD_KEY_ALIAS=$ANDROID_KEY_ALIAS" >> front-end/android/gradle.properties
+          echo "MYAPP_UPLOAD_STORE_PASSWORD=$ANDROID_KEYSTORE_PASSWORD" >> front-end/android/gradle.properties
+          echo "MYAPP_UPLOAD_KEY_PASSWORD=$ANDROID_KEY_PASSWORD" >> front-end/android/gradle.properties
+
+      # --- GRADLE ---
+      - name: Grant execute permission for gradlew
+        run: chmod +x front-end/android/gradlew
+
+      - name: Build release AAB
+        run: |
+          cd front-end/android
+          ./gradlew bundleRelease --no-daemon
+
+      # --- OUTPUT AAB ---
+      - name: Upload AAB artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release
+          path: front-end/android/app/build/outputs/bundle/release/app-release.aab

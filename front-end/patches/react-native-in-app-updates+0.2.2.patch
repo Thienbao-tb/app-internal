@@ -1,0 +1,31 @@
+diff --git a/node_modules/react-native-in-app-updates/android/src/main/java/com/inappupdates/InAppUpdatesModule.kt b/node_modules/react-native-in-app-updates/android/src/main/java/com/inappupdates/InAppUpdatesModule.kt
+index 7c7b444..c251624 100644
+--- a/node_modules/react-native-in-app-updates/android/src/main/java/com/inappupdates/InAppUpdatesModule.kt
++++ b/node_modules/react-native-in-app-updates/android/src/main/java/com/inappupdates/InAppUpdatesModule.kt
+@@ -25,9 +25,25 @@ class InAppUpdatesModule(reactContext: ReactApplicationContext) :
+         return "InAppUpdates"
+     }
+ 
++    @ReactMethod
++    fun checkNeedsUpdate(promise: Promise) {
++        appUpdateManager.appUpdateInfo.addOnSuccessListener { appUpdateInfo ->
++            val isAvailable = appUpdateInfo.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE
++            val result = Arguments.createMap()
++            result.putBoolean("shouldUpdate", isAvailable)
++            if (isAvailable) {
++                result.putInt("stalenessDays", appUpdateInfo.clientVersionStalenessDays() ?: 0)
++                result.putInt("availableVersionCode", appUpdateInfo.availableVersionCode())
++            }
++            promise.resolve(result)
++        }.addOnFailureListener { e ->
++            promise.reject("CHECK_FAILED", e.localizedMessage, e)
++        }
++    }
++
+     @ReactMethod
+     fun checkForUpdate(updateType: String, promise: Promise) {
+-        val activity = currentActivity ?: return promise.reject("NO_ACTIVITY", "No current activity")
++        val activity = getCurrentActivity() ?: return promise.reject("NO_ACTIVITY", "No current activity")
+ 
+         appUpdateManager.appUpdateInfo.addOnSuccessListener { appUpdateInfo ->
+             if (appUpdateInfo.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE) {

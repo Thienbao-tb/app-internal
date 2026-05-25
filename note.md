@@ -1,0 +1,6 @@
+- Chỗ bằng chứng giao hàng sửa lại thành hình ảnh giao hàng -> Xong
+- Chi tiết đơn hàng, địa chỉ khách hàng đang là địa chỉ cũ (hiện thị cả 2) note cần sửa api
+- Chỗ chi tiết đơn hàng sửa Tax lại thành thuế -> xong
+- Chỗ lộ trình giao hàng hiển thị full thông tin địa chỉ không ... cả 2 địa chỉ
+- Chỗ chuyến của tôi khi không có chuyến sửa lại text "Chưa có chuyến nào được phân công"
+- Thông tin chưa tài khoản ở để biết đang đăng nhập bằng nhóm nào
